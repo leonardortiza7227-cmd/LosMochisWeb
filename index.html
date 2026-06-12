@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Los Mochis - Disfruta un mochi y ayuda a un perrito en El Alto.">
+    <title>Los Mochis | Postres con Propósito</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="loader" class="loader-container">
+        <div class="spinner-border text-primary" role="status"></div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🍡 Los Mochis</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#impacto">Impacto Social</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-outline-dark btn-sm rounded-circle" id="darkModeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn btn-primary position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero-section d-flex align-items-center">
+        <div class="container text-center reveal">
+            <h1 class="display-3 fw-bold mb-3">Los Mochis</h1>
+            <p class="lead mb-4">Disfruta un mochi y ayuda a un perrito.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#productos" class="btn btn-primary btn-lg px-4">Ver Productos</a>
+                <a href="#contacto" class="btn btn-outline-dark btn-lg px-4 bg-white">Realizar Pedido</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="nosotros" class="py-5">
+        <div class="container text-center reveal">
+            <h2 class="fw-bold mb-5">Nuestra Filosofía</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 p-4">
+                        <i class="fas fa-bullseye fa-3x text-primary mb-3"></i>
+                        <h4 class="fw-bold">Misión</h4>
+                        <p class="text-muted">Elaborar y comercializar mochis de alta calidad en la Ciudad de El Alto, utilizando ingredientes frescos y seleccionados para brindar una experiencia nueva, deliciosa y auténtica.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 p-4">
+                        <i class="fas fa-eye fa-3x text-primary mb-3"></i>
+                        <h4 class="fw-bold">Visión</h4>
+                        <p class="text-muted">Ser un emprendimiento reconocido por su innovación y creatividad en el mercado de postres, destacándose por la calidad del producto y la preferencia de los clientes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 p-4">
+                        <i class="fas fa-heart fa-3x text-primary mb-3"></i>
+                        <h4 class="fw-bold">Valores</h4>
+                        <p class="text-muted">Promovemos la Calidad, Autenticidad, Responsabilidad, Trabajo en equipo, Respeto y Honestidad en cada etapa de nuestra elaboración artesanal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="productos" class="py-5 bg-light-pink">
+        <div class="container reveal">
+            <h2 class="fw-bold text-center mb-5">Nuestros Sabores Estrellas</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card product-card h-100 shadow-sm border-0">
+                        <img src="https://images.getrecipekit.com/20240430051310-oreo-mochi.webp?class=16x9" class="card-img-top" alt="Mochi Oreo">
+                        <div class="card-body text-center p-4">
+                            <h5 class="fw-bold">Mochi de Oreo</h5>
+                            <p class="text-muted small">El favorito de todos. El sabor con mayor intención de compra en nuestro estudio.</p>
+                            <h4 class="fw-bold text-primary mb-3">8 Bs.</h4>
+                            <button class="btn btn-primary w-100 add-to-cart" data-id="1" data-name="Mochi Oreo" data-price="8">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card product-card h-100 shadow-sm border-0">
+                        <img src="https://dailyfoods.cl/wp-content/uploads/2024/07/Mochi-A.jpg" class="card-img-top" alt="Mochi Fresa">
+                        <div class="card-body text-center p-4">
+                            <h5 class="fw-bold">Mochi de Fresa</h5>
+                            <p class="text-muted small">Frescura total. Elaborado con masa de harina de arroz glutinoso y fresas naturales.</p>
+                            <h4 class="fw-bold text-primary mb-3">8 Bs.</h4>
+                            <button class="btn btn-primary w-100 add-to-cart" data-id="2" data-name="Mochi Fresa" data-price="8">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card product-card h-100 shadow-sm border-0">
+                        <img src="https://foodandpleasure.com/wp-content/uploads/2018/06/mochis-japoneses-en-mexico-00.jpg" class="card-img-top" alt="Mochi Mora">
+                        <div class="card-body text-center p-4">
+                            <h5 class="fw-bold">Mochi de Mora</h5>
+                            <p class="text-muted small">Una experiencia única con adaptaciones honestas a los gustos locales.</p>
+                            <h4 class="fw-bold text-primary mb-3">8 Bs.</h4>
+                            <button class="btn btn-primary w-100 add-to-cart" data-id="3" data-name="Mochi Mora" data-price="8">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impacto" class="py-5 text-white impact-bg">
+        <div class="container text-center reveal">
+            <h2 class="fw-bold mb-4">Albergue Génesis</h2>
+            <p class="lead mb-5 px-md-5">Todos los ingresos que se obtengan con este proyecto se destinarán a comprar comida para el "ALBERGUE GÉNESIS". Esta labor social sin fines de lucro nació hace 15 años por iniciativa de Génesis Campos Ángulo. Actualmente protege a perritos brindándoles alimentación y un espacio seguro mientras esperan una adopción responsable.</p>
+            
+            <div class="row g-4" id="counter-section">
+                <div class="col-md-4">
+                    <i class="fas fa-dog fa-3x mb-3"></i>
+                    <h2 class="fw-bold counter" data-target="205">0</h2>
+                    <p>Perritos Refugiados</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fas fa-bone fa-3x mb-3"></i>
+                    <h2 class="fw-bold counter" data-target="60000">0</h2>
+                    <p>Perros en situación de calle en El Alto</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fas fa-heart fa-3x mb-3"></i>
+                    <h2 class="fw-bold counter" data-target="100">0</h2>
+                    <p>% de Amor en cada Mochi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-5">
+        <div class="container reveal">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-4">Realiza tu Pedido</h2>
+                    <form id="orderForm" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label">Nombre Completo</label>
+                            <input type="text" class="form-control" required>
+                            <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Teléfono / WhatsApp</label>
+                                <input type="tel" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Correo Electrónico</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Punto de Entrega (Unifranz o Distrito 2)</label>
+                            <input type="text" class="form-control" placeholder="Ej: Av. del Aeropuerto Internacional N° 1015" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comentarios (Opcional)</label>
+                            <textarea class="form-control" rows="3" placeholder="¿Algún requerimiento especial sobre el empaque biodegradable?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Confirmar Pedido</button>
+                    </form>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-4">Contacto</h2>
+                    <div class="card border-0 shadow-sm p-4 mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-map-marker-alt fa-2x text-primary me-3"></i>
+                            <div>
+                                <h5 class="fw-bold mb-0">Ubicación</h5>
+                                <p class="text-muted mb-0">Av. Juan Pablo II # 343 / Av. del Aeropuerto</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fab fa-whatsapp fa-2x text-success me-3"></i>
+                            <div>
+                                <h5 class="fw-bold mb-0">WhatsApp</h5>
+                                <p class="text-muted mb-0">+591 67882204</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-envelope fa-2x text-primary me-3"></i>
+                            <div>
+                                <h5 class="fw-bold mb-0">Correo</h5>
+                                <p class="text-muted mb-0">leonardortiza7227@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold">Síguenos en nuestras redes</h5>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="https://www.tiktok.com/@leiram3085?_r=1&_t=ZS-978V658enNV"
+   target="_blank"
+   class="btn btn-outline-dark btn-floating">
+    <i class="fab fa-tiktok"></i>
+</a>
+                        <a href="https://www.instagram.com/achomariel?igsh=aXZlMG56em4wZjE="
+   target="_blank"
+   class="btn btn-outline-dark btn-floating">
+    <i class="fab fa-instagram"></i>
+</a>
+                        <a href="https://www.facebook.com/share/1KmDfdEapK/"
+   target="_blank"
+   class="btn btn-outline-dark btn-floating">
+    <i class="fab fa-facebook-f"></i>
+</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Tu Carrito de Compras</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="cartBody">
+                    <p class="text-center text-muted my-3">Tu carrito está vacío.</p>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <h5 class="fw-bold mb-0">Total: <span id="cartTotal">0</span> Bs.</h5>
+                    <button type="button" class="btn btn-success" onclick="checkout()">Finalizar Compra</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/59167882204" class="fab-whatsapp" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <button id="backToTop" class="fab-totop" aria-label="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <footer class="bg-dark text-white py-4 text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Los Mochis S.R.L. Todos los derechos reservados.</p>
+            <p id="fechaActual"></p>
+            <small class="text-muted">Diseñado para apoyar al Albergue Génesis.</small>
+        </div>
+    </footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+  <div id="successToast" class="toast" role="alert">
+
+    <div class="toast-header">
+      <strong class="me-auto">Los Mochis</strong>
+
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="toast">
+      </button>
+
+    </div>
+
+    <div class="toast-body">
+      ¡Pedido realizado con éxito! 🍡
+    </div>
+
+  </div>
+
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

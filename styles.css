@@ -1,0 +1,207 @@
+/* Variables de color y tema */
+:root {
+    --primary-color: #FF9AA2; /* Rosa pastel */
+    --secondary-color: #FFFDD0; /* Crema */
+    --text-dark: #333333;
+    --text-light: #666666;
+    --bg-light: #FFFFFF;
+    --bg-pink: #FFF0F5;
+    --transition: all 0.3s ease;
+}
+
+/* Modo Oscuro */
+body.dark-mode {
+    --text-dark: #F8F9FA;
+    --text-light: #CCCCCC;
+    --bg-light: #121212;
+    --bg-pink: #1E1E1E;
+    --primary-color: #FFB7B2;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    transition: var(--transition);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* Componentes Generales */
+.bg-light-pink {
+    background-color: var(--bg-pink);
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #FF858F;
+    border-color: #FF858F;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(255, 154, 162, 0.4);
+}
+
+.btn {
+    transition: var(--transition);
+}
+
+/* Loader */
+.loader-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--bg-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--bg-light) !important;
+    transition: var(--transition);
+}
+
+.navbar-brand, .nav-link {
+    color: var(--text-dark) !important;
+}
+
+/* Hero Section */
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('https://media.elcomercio.com/wp-content/uploads/2021/08/mochis-700x391.jpg') center/cover;
+    margin-top: 56px;
+}
+
+body.dark-mode .hero-section {
+    background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), url('https://media.elcomercio.com/wp-content/uploads/2021/08/mochis-700x391.jpg') center/cover;
+}
+
+/* Tarjetas */
+.card {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    transition: var(--transition);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+/* Impacto Social */
+.impact-bg {
+    background: linear-gradient(135deg, var(--primary-color), #FFB7B2);
+}
+
+/* Formulario y Controles */
+.form-control {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    border: 1px solid var(--text-light);
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 154, 162, 0.25);
+    border-color: var(--primary-color);
+}
+
+/* Modales */
+.modal-content {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+/* Botones Flotantes */
+.fab-whatsapp, .fab-totop {
+    position: fixed;
+    right: 20px;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.fab-whatsapp {
+    bottom: 20px;
+    background-color: #25D366;
+}
+
+.fab-whatsapp:hover {
+    background-color: #128C7E;
+    color: white;
+    transform: scale(1.1);
+}
+
+.fab-totop {
+    bottom: 90px;
+    background-color: var(--text-dark);
+    font-size: 20px;
+    opacity: 0;
+    visibility: hidden;
+    cursor: pointer;
+    border: none;
+}
+
+.fab-totop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Animaciones Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Todas las imágenes del catálogo tendrán el mismo tamaño */
+.product-card img {
+    height: 250px;
+    object-fit: cover;
+}
+
+/* Animación del logo */
+.navbar-brand {
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+/* Contadores más llamativos */
+.counter {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+/* Footer más elegante */
+footer {
+    background: linear-gradient(135deg, #222, #111);
+}
